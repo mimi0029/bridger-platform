@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BridgER Platform</title>
+    <meta
+      name="description"
+      content="BridgER generates context-aware, low-carbon building retrofit strategies through visual algorithms and multi-objective optimization."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="BridgER home">
+        <span class="brand-mark">B</span>
+        <span>BridgER</span>
+      </a>
+      <nav class="nav-links" aria-label="Product sections">
+        <a href="#input">Input</a>
+        <a href="#analysis">Digital Twin</a>
+        <a href="#optimization">Optimization</a>
+        <a href="#report">Report</a>
+      </nav>
+      <button class="ghost-button" id="headerStartButton" type="button">Initialize</button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-media" role="img" aria-label="Low-rise tropical dwelling facade at night"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Adaptive Retrofit Intelligence</p>
+          <h1 id="heroTitle">BridgER Platform</h1>
+          <p class="hero-copy">
+            Generate climate-aware, low-carbon building retrofit strategies from location,
+            facade imagery, building physics, and multi-objective optimization.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="heroStartButton" type="button">
+              Initialize Building Assessment
+            </button>
+            <a class="text-link" href="#optimization">View Pareto Workflow</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section intro-band" aria-label="Platform capability overview">
+        <div class="section-inner capability-grid">
+          <div class="capability">
+            <span class="capability-kicker">01</span>
+            <h2>Data Acquisition Engine</h2>
+            <p>Collect geolocation, climate tags, facade imagery, usage intensity, and settlement context.</p>
+          </div>
+          <div class="capability">
+            <span class="capability-kicker">02</span>
+            <h2>Digital Twin Profiling</h2>
+            <p>Translate raw inputs into physical, thermal, energy, and comfort baselines in real time.</p>
+          </div>
+          <div class="capability">
+            <span class="capability-kicker">03</span>
+            <h2>Adaptive Optimization</h2>
+            <p>Use surrogate modeling and NSGA-III style ranking to recommend retrofit strategies.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section assessment" id="input" aria-labelledby="assessmentTitle">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Assessment Console</p>
+            <h2 id="assessmentTitle">Initialize a Building Assessment</h2>
+            <p>
+              The default scenario mirrors the PRD flow: a Cilincing dwelling with no AC and a
+              1300VA supply limit.
+            </p>
+          </div>
+
+          <div class="workspace">
+            <aside class="step-rail" aria-label="Assessment stages">
+              <button class="stage-button active" type="button" data-stage="input">
+                <span>01</span>
+                Data Input
+              </button>
+              <button class="stage-button" type="button" data-stage="analysis">
+                <span>02</span>
+                Digital Twin
+              </button>
+              <button class="stage-button" type="button" data-stage="optimization">
+                <span>03</span>
+                Optimization
+              </button>
+              <button class="stage-button" type="button" data-stage="report">
+                <span>04</span>
+                Export
+              </button>
+            </aside>
+
+            <div class="stage-panels">
+              <section class="stage-panel active" data-panel="input" aria-label="Data Acquisition Engine">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Module 1</p>
+                    <h3>Data Acquisition Engine</h3>
+                  </div>
+                  <span class="status-chip">Ready</span>
+                </div>
+
+                <div class="input-layout">
+                  <div class="input-column">
+                    <label class="field-label" for="locationInput">Geolocation and Climate Tagging</label>
+                    <div class="location-row">
+                      <input
+                        id="locationInput"
+                        type="text"
+                        value="Cilincing, Jakarta, Indonesia"
+                        aria-describedby="climateSummary"
+                      />
+                      <button class="secondary-button" id="detectLocationButton" type="button">Detect</button>
+                    </div>
+                    <div class="climate-strip" id="climateSummary">
+                      <span>ASHRAE 1A</span>
+                      <span>Hot Humid</span>
+                      <span>High Solar Irradiance</span>
+                    </div>
+
+                    <div class="upload-zone" id="uploadZone">
+                      <input id="facadeInput" type="file" accept="image/*" hidden />
+                      <img
+                        id="facadePreview"
+                        src="assets/cilincing-facade.png"
+                        alt="Sample Cilincing building facade"
+                      />
+                      <div class="upload-copy">
+                        <p class="field-label">Visual Facade Capture</p>
+                        <strong>Drop a facade image or browse files</strong>
+                        <span>DFormerv2 preparation layer estimates material and morphology signals.</span>
+                        <div class="upload-actions">
+                          <button class="secondary-button" id="browseButton" type="button">Browse</button>
+                          <button class="ghost-button" id="cameraButton" type="button">Camera</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="input-column controls-grid">
+                    <div class="control-group">
+                      <label class="field-label" for="occupancySlider">Usage Intensity</label>
+                      <div class="range-row">
+                        <input id="occupancySlider" type="range" min="20" max="100" value="68" />
+                        <output id="occupancyValue" for="occupancySlider">68%</output>
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label class="field-label" for="applianceSlider">Baseline Appliance Load</label>
+                      <div class="range-row">
+                        <input id="applianceSlider" type="range" min="120" max="1600" step="20" value="420" />
+                        <output id="applianceValue" for="applianceSlider">420 W</output>
+                      </div>
+                    </div>
+
+                    <fieldset class="control-group segmented-control">
+                      <legend class="field-label">Current HVAC Status</legend>
+                      <label>
+                        <input type="radio" name="hvac" value="Natural Ventilation" checked />
+                        <span>No AC</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="hvac" value="Intermittent AC" />
+                        <span>Intermittent AC</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="hvac" value="24/7 AC" />
+                        <span>24/7 AC</span>
+                      </label>
+                    </fieldset>
+
+                    <fieldset class="control-group segmented-control">
+                      <legend class="field-label">Settlement Context</legend>
+                      <label>
+                        <input type="radio" name="settlement" value="Informal" checked />
+                        <span>Informal</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="settlement" value="Formal" />
+                        <span>Formal</span>
+                      </label>
+                    </fieldset>
+
+                    <fieldset class="control-group power-options">
+                      <legend class="field-label">Power Supply Limit</legend>
+                      <label>
+                        <input type="radio" name="power" value="1300" checked />
+                        <span>1300VA</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="power" value="2200" />
+                        <span>2200VA</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="power" value="3500" />
+                        <span>3500VA</span>
+                      </label>
+                    </fieldset>
+
+                    <button class="primary-button full-width" id="runAnalysisButton" type="button">
+                      Run Digital Twin Analysis
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="stage-panel" data-panel="analysis" id="analysis" aria-label="Digital Twin and Profiling Engine">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Module 2</p>
+                    <h3>Digital Twin and Profiling Engine</h3>
+                  </div>
+                  <span class="status-chip" id="analysisStatus">Waiting for Input</span>
+                </div>
+
+                <div class="analysis-layout">
+                  <div class="blueprint-view">
+                    <canvas id="blueprintCanvas" width="900" height="560" aria-label="Blueprint processing visualization"></canvas>
+                    <div class="processing-stack" id="processingStack">
+                      <span>Climate data linked</span>
+                      <span>Facade segmentation queued</span>
+                      <span>Thermal parameters pending</span>
+                    </div>
+                  </div>
+
+                  <div class="analysis-column">
+                    <div class="metric-grid">
+                      <div class="metric-block">
+                        <span>Baseline EUI</span>
+                        <strong id="baselineEui">23.9</strong>
+                        <small>kWh/m2/yr</small>
+                      </div>
+                      <div class="metric-block">
+                        <span>Discomfort Hours</span>
+                        <strong id="baselineComfort">4,120</strong>
+                        <small>annual hours</small>
+                      </div>
+                    </div>
+
+                    <div class="table-shell">
+                      <h4>Extracted Building Properties</h4>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Parameter</th>
+                            <th>Estimate</th>
+                            <th>Confidence</th>
+                          </tr>
+                        </thead>
+                        <tbody id="propertiesTable"></tbody>
+                      </table>
+                    </div>
+
+                    <button class="primary-button full-width" id="runOptimizationButton" type="button">
+                      Generate Retrofit Strategies
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="stage-panel"
+                data-panel="optimization"
+                id="optimization"
+                aria-label="Adaptive Recommendation Engine"
+              >
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Module 3</p>
+                    <h3>Adaptive Recommendation Engine</h3>
+                  </div>
+                  <span class="status-chip">NSGA-III Ready</span>
+                </div>
+
+                <div class="objective-row" role="group" aria-label="Optimization objective">
+                  <button class="objective-button active" type="button" data-objective="thermal">
+                    Cost-Constrained Thermal Survival
+                  </button>
+                  <button class="objective-button" type="button" data-objective="pedf">
+                    Deep Decarbonization and PEDF Integration
+                  </button>
+                </div>
+
+                <div class="optimization-layout">
+                  <div class="chart-shell">
+                    <div class="chart-header">
+                      <div>
+                        <h4>Pareto-Front Visualization</h4>
+                        <p>X-axis: EUI. Y-axis: Discomfort Hours.</p>
+                      </div>
+                      <span id="selectedSolutionLabel">Recommended solution selected</span>
+                    </div>
+                    <canvas id="paretoCanvas" width="920" height="540" aria-label="Pareto front scatter plot"></canvas>
+                    <div class="chart-tooltip" id="chartTooltip" role="status"></div>
+                  </div>
+
+                  <div class="strategy-column">
+                    <div class="summary-panel">
+                      <span class="field-label">Projected Improvement</span>
+                      <div class="delta-row">
+                        <strong id="comfortDrop">-68%</strong>
+                        <span>thermal discomfort</span>
+                      </div>
+                      <div class="delta-row">
+                        <strong id="carbonDrop">-22%</strong>
+                        <span>operational carbon</span>
+                      </div>
+                    </div>
+                    <div id="strategyCards" class="strategy-list" aria-live="polite"></div>
+                    <button class="primary-button full-width" id="exportButton" type="button">
+                      Export Standardized PDF Report
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="stage-panel" data-panel="report" id="report" aria-label="Report export">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Export</p>
+                    <h3>Standardized Retrofit Report</h3>
+                  </div>
+                  <span class="status-chip">Print-Ready</span>
+                </div>
+                <div class="report-preview" id="reportPreview">
+                  <h4>BridgER Assessment Report</h4>
+                  <p>
+                    Your report will summarize the assessment context, extracted thermal parameters,
+                    baseline performance, Pareto-selected retrofit pathway, and implementation notes.
+                  </p>
+                  <button class="primary-button" id="printReportButton" type="button">Open Print Dialog</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="print-report" id="printReport" aria-hidden="true"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
